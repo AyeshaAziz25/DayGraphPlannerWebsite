@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple daily routine planner and task tracker project.">
+    <title>DayGraphPlanner</title>
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="style1.css">
+    <link rel="stylesheet" href="mobile1.css" media="screen and (max-width: 480px)">
+    <link rel="stylesheet" href="tab1.css" media="screen and (min-width: 481px) and (max-width: 768px)">
+    <link rel="stylesheet" href="laptop1.css" media="screen and (min-width: 769px)">
+</head>
+<body>
+
+   
+    <div class="moving-bg"></div>
+
+  
+    <header>
+        <div class="brand">
+            <i class="fa-solid fa-check-double"></i> <span>DayGraphPlanner</span>
+        </div>
+       
+        <button id="theme-btn" class="toggle-control">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </header>
+
+    <main class="app-layout">
+        
+        
+        <section class="gallery-container">
+            <h2>Life Organization Modes</h2>
+            <p class="help-text">Hover over any card to change its text and display layout tips below.</p>
+            
+            <div class="grid-gallery">
+                <div class="gallery-card" data-info="Morning routines build daily momentum. Focus on hydration, movement, and critical tasks first.">
+                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=400" alt="Morning Work">
+                    <div class="overlay"><h3>Work Routine</h3></div>
+                </div>
+                <div class="gallery-card" data-info="Physical wellness keeps your energy stable. Track your workouts just like your business meetings.">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=400" alt="Fitness Track">
+                    <div class="overlay"><h3>Health Goals</h3></div>
+                </div>
+                <div class="gallery-card" data-info="Unwinding properly improves sleep. Dedicate the last 2 hours of your day to screen-free relaxation.">
+                    <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?w=400" alt="Evening Rest">
+                    <div class="overlay"><h3>Personal Care</h3></div>
+                </div>
+            </div>
+
+            
+            <div id="status-hint-box" class="hint-window">
+                Select a card focus view by hovering over it.
+            </div>
+        </section>
+
+       
+        <section class="table-container">
+            <div class="table-top">
+                <h2>Active Task Overview</h2>
+                <div class="search-sort-bar">
+                    <div class="search-element">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="find-task" placeholder="Filter tasks by name...">
+                    </div>
+                    <button id="sort-priority" class="action-click">
+                        Sort by Hours <i class="fa-solid fa-sort"></i>
+                    </button>
+                </div>
+            </div>
+
+            
+            <div class="data-box-wrapper">
+                <div class="absolute-pill">System Online</div>
+                
+                <table id="task-table">
+                    <thead>
+                        <tr>
+                            <th>Task Goal</th>
+                            <th>Category</th>
+                            <th>Estimated Duration</th>
+                            <th>Urgency Factor</th>
+                        </tr>
+                    </thead>
+                    <tbody id="task-rows">
+                        <tr>
+                            <td colspan="4" class="notice">Syncing with remote task engine API...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+       
+        <section class="form-container">
+            <h2>Add New Quick Task</h2>
+            <p>Input a verified goal to queue it into your afternoon routine.</p>
+            
+            <form id="task-entry-form" novalidate>
+                <div class="input-block">
+                    <label for="task-title">Task Description</label>
+                    <input type="text" id="task-title" placeholder="e.g., Fix project media queries">
+                    <span class="alert-error" id="err-title"></span>
+                </div>
+
+                <div class="input-block">
+                    <label for="task-hours">Allocated Time (In Hours)</label>
+                    <input type="number" id="task-hours" placeholder="e.g., 2">
+                    <span class="alert-error" id="err-hours"></span>
+                </div>
+
+                <button type="submit" class="submit-click">Insert to Queue</button>
+            </form>
+            <div id="form-toast" class="toast-success"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 DayPlan. Clean, Minimalist Web Design Layout.</p>
+    </footer>
+
+    <script src="script1.js"></script>
+</body>
+</html>

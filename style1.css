@@ -1,0 +1,177 @@
+
+:root {
+    --page-bg: #f3f4f6;
+    --card-surface: #ffffff;
+    --brand-color: #4f46e5;
+    --text-primary: #111827;
+    --text-sub: #4b5563;
+    --line-border: #e5e7eb;
+}
+
+.light-theme {
+    --page-bg: #0f172a;
+    --card-surface: #1e293b;
+    --brand-color: #818cf8;
+    --text-primary: #f9fafb;
+    --text-sub: #9ca3af;
+    --line-border: #334155;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+body {
+    background-color: var(--page-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+
+.moving-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    background-image: url('https://www.transparenttextures.com/patterns/asfalt-dark.png');
+    opacity: 0.04;
+    z-index: -1;
+    animation: panPattern 25s linear infinite;
+}
+
+@keyframes panPattern {
+    0% { transform: translate(0,0); }
+    100% { transform: translate(-50%, -50%); }
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 6%;
+    background: var(--card-surface);
+    border-bottom: 1px solid var(--line-border);
+}
+
+.brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--brand-color);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.app-layout {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+
+.toggle-control, .action-click, .submit-click {
+    background: var(--brand-color);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.toggle-control {
+    background: var(--line-border);
+    color: var(--text-primary);
+}
+
+
+.data-box-wrapper {
+    position: relative; 
+    background: var(--card-surface);
+    border: 1px solid var(--line-border);
+    border-radius: 8px;
+    margin-top: 1rem;
+    overflow-x: auto;
+}
+
+
+.absolute-pill {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(79, 70, 229, 0.15);
+    color: var(--brand-color);
+    padding: 2px 8px;
+    font-size: 0.7rem;
+    border-radius: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line-border);
+}
+
+th {
+    background: rgba(0,0,0,0.01);
+    color: var(--text-sub);
+}
+
+.input-block {
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+input {
+    padding: 0.6rem;
+    border: 1px solid var(--line-border);
+    background: var(--page-bg);
+    color: var(--text-primary);
+    border-radius: 4px;
+}
+
+input:focus {
+    outline: 2px solid var(--brand-color);
+}
+
+.alert-error {
+    color: #dc2626;
+    font-size: 0.8rem;
+    min-height: 16px;
+}
+
+.toast-success {
+    margin-top: 0.5rem;
+    color: #16a34a;
+    font-weight: 600;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--line-border);
+    color: var(--text-sub);
+    margin-top: 4rem;
+}
